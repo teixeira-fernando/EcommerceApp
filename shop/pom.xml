@@ -43,7 +43,7 @@
               <version>2.3.3.RELEASE</version>
               <configuration>
                 <image>
-                  <builder>paketobuildpacks/builder:base</builder>
+                  <builder>paketobuildpacks/builder-jammy-base:latest</builder>
                 </image>
               </configuration>
             </plugin>
