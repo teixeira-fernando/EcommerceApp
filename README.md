@@ -1,4 +1,6 @@
 [![PR pipeline](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/PR-pipeline.yml/badge.svg)](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/PR-pipeline.yml)
+[![Release pipeline](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/release.yml/badge.svg?branch=master)](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/release.yml)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=coverage)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=bugs)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
 [![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=sqale_index)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
 [![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=teixeira-fernando_EcommerceApp)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
