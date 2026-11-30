@@ -4,7 +4,6 @@ import com.ecommerceapp.domain.Order;
 import com.ecommerceapp.shipment.domain.Location;
 import com.ecommerceapp.shipment.domain.OrderShipment;
 import com.ecommerceapp.shipment.repository.OrderShipmentRepository;
-import com.ecommerceapp.shipment.service.kafka.MessageListenerShipment;
 import com.github.javafaker.Faker;
 import java.time.LocalDate;
 import java.util.List;
@@ -21,8 +20,6 @@ public class ShipmentService {
   private static final Logger logger = LogManager.getLogger(ShipmentService.class);
 
   @Autowired private OrderShipmentRepository repository;
-
-  @Autowired private MessageListenerShipment messageListenerShipment;
 
   private Faker faker;
 
