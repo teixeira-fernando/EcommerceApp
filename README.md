@@ -1,13 +1,8 @@
-![](https://github.com/teixeira-fernando/EcommerceApp/workflows/JavaCIMaven/badge.svg)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=coverage)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
+[![PR pipeline](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/PR-pipeline.yml/badge.svg)](https://github.com/teixeira-fernando/EcommerceApp/actions/workflows/PR-pipeline.yml)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=bugs)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
 [![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=teixeira-fernando_EcommerceApp&metric=sqale_index)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
-
-![Can I Deploy - Inventory](https://teixeirafernando.pactflow.io/pacticipants/InventoryModule/branches/master/latest-version/can-i-deploy/to-environment/production/badge)
-
-
-
 [![Quality gate](https://sonarcloud.io/api/project_badges/quality_gate?project=teixeira-fernando_EcommerceApp)](https://sonarcloud.io/dashboard?id=teixeira-fernando_EcommerceApp)
+![Can I Deploy - Inventory](https://teixeirafernando.pactflow.io/pacticipants/InventoryModule/branches/master/latest-version/can-i-deploy/to-environment/production/badge)
 
 # E-commerce App - Exploring QA strategies for microservices with Synchronous and Asynchronous communication 
 
@@ -74,7 +69,7 @@ mvn -f shipment/ spring-boot:run
   * Code Coverage: <b>Jacoco</b>
   * Technical Debt, Code Smells and other complementary metrics : <b>Sonar Cloud</b>
 * Contract tests: <b>Pact framework</b>
-* Continuous Integration: This project uses Github Action for Continuous Integration, where it executes all the tests and Sonar Cloud Analysis for every pull request, making easier the process of integration of every new code, also facilitating the process of Code Review.
+* Continuous Integration: GitHub Actions runs the test suites and analyzes trusted pull requests with SonarCloud.
 
 ## Development technology stack
 
@@ -93,6 +88,12 @@ This repository includes 2 pipelines.
 
 * PR_Pipeline: Runs a build for every created PR, executing the different test suites of the project and validating the code quality of the introduced changes
 * release-pipeline: Run after every merge to master branch. It does the release process, including creating and publishing docker images for every project module, tagging the pacts, etc. 
+
+### SonarCloud coverage
+
+The Maven build generates JaCoCo XML reports for Inventory, Shop, and Shipment during the package phase. The PR and release workflows run SonarScanner after the build to import those reports. Pull requests from forks and Dependabot skip analysis because repository secrets are not available to them.
+
+In the SonarCloud project, turn off **Automatic Analysis** under **Administration > Analysis Method** before enabling CI-based analysis; automatic analysis cannot import coverage and conflicts with CI-based scans. Configure the `SONAR_TOKEN` GitHub Actions secret with a token authorized to analyze the project. After a successful analysis of `master`, coverage appears on the SonarCloud dashboard.
 
 ## Instructions for contract tests with Pact
 
