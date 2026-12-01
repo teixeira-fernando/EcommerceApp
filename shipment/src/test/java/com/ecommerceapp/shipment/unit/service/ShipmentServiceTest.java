@@ -10,10 +10,9 @@ import com.ecommerceapp.shipment.domain.Location;
 import com.ecommerceapp.shipment.domain.OrderShipment;
 import com.ecommerceapp.shipment.repository.OrderShipmentRepository;
 import com.ecommerceapp.shipment.service.ShipmentService;
-import com.ecommerceapp.shipment.service.kafka.MessageListenerShipment;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
-import org.joda.time.LocalDate;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -32,8 +31,6 @@ class ShipmentServiceTest {
   @Autowired private ShipmentService service;
 
   @MockBean private OrderShipmentRepository repository;
-
-  @MockBean private MessageListenerShipment messageListenerShipment;
 
   @Test
   @DisplayName("findById - success")

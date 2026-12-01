@@ -13,7 +13,6 @@ import com.ecommerceapp.domain.Category;
 import com.ecommerceapp.domain.Order;
 import com.ecommerceapp.domain.OrderStatus;
 import com.ecommerceapp.domain.Product;
-import com.ecommerceapp.shop.EmbeddedMongoInitializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.WireMock;
@@ -27,38 +26,25 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 
 @ExtendWith({SpringExtension.class})
 @SpringBootTest
-@ContextConfiguration(initializers = EmbeddedMongoInitializer.class)
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 @EmbeddedKafka(ports = 63178)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class OrderServiceIntegrationTest {
 
-  final EmbeddedKafkaBroker embeddedKafkaBroker = new EmbeddedKafkaBroker(1);
   @Autowired private MockMvc mockMvc;
   @Autowired private MongoTemplate mongoTemplate;
   private WireMockServer wireMockServer;
 
   @Value(value = "${inventory.port}")
   private String port;
-
-  @Value(value = "${kafka.port}")
-  private String kafkaPort;
-
-  @BeforeAll
-  public void setup() {
-    embeddedKafkaBroker.setZkPort(Integer.parseInt(kafkaPort));
-    embeddedKafkaBroker.kafkaPorts(Integer.parseInt(kafkaPort));
-  }
 
   @BeforeEach
   void configureSystemUnderTest() {
